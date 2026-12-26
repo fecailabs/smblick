@@ -125,8 +125,8 @@ func AnonymousAuthenticate() []byte {
 
 func AuthenticateV2(creds Credentials, challenge [8]byte, targetInfo []byte, clientTime [8]byte, clientNonce [8]byte) []byte {
 	respNT, respLM := V2Responses(creds, challenge, targetInfo, clientTime, clientNonce)
-	domain := encodeUTF16LE(creds.Domain)
-	user := encodeUTF16LE(creds.User)
+	domain := EncodeUTF16LE(creds.Domain)
+	user := EncodeUTF16LE(creds.User)
 	pos := 64
 	m := make([]byte, 0, pos+len(respLM)+len(respNT)+len(domain)+len(user))
 	m = append(m, signature...)

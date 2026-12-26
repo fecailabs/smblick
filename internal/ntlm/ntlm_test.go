@@ -177,7 +177,7 @@ func TestAuthenticateV2WithTargetInfo(t *testing.T) {
 
 func TestUTF16RoundTrip(t *testing.T) {
 	s := "Share$ Name-1"
-	got := decodeUTF16LE(encodeUTF16LE(s))
+	got := decodeUTF16LE(EncodeUTF16LE(s))
 	if got != s {
 		t.Fatalf("utf16 round trip = %q, want %q", got, s)
 	}

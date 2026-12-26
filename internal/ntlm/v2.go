@@ -14,7 +14,7 @@ type Credentials struct {
 	Workstation string
 }
 
-func encodeUTF16LE(s string) []byte {
+func EncodeUTF16LE(s string) []byte {
 	units := utf16.Encode([]rune(s))
 	out := make([]byte, 0, len(units)*2)
 	var b [2]byte
@@ -46,12 +46,12 @@ func hmacMD5(key []byte, data ...[]byte) []byte {
 }
 
 func NTHash(password string) [16]byte {
-	return MD4(encodeUTF16LE(password))
+	return MD4(EncodeUTF16LE(password))
 }
 
 func NTOWFv2(creds Credentials) []byte {
 	nth := NTHash(creds.Password)
-	ident := encodeUTF16LE(strings.ToUpper(creds.User) + creds.Domain)
+	ident := EncodeUTF16LE(strings.ToUpper(creds.User) + creds.Domain)
 	return hmacMD5(nth[:], ident)
 }
 
