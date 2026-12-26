@@ -31,18 +31,15 @@ type Negotiated struct {
 }
 
 func NegotiateRequest(guid [16]byte) []byte {
-	body := make([]byte, negotiateStructLen)
-	binary.LittleEndian.PutUint16(body[0:], negotiateStructLen)
+	body := make([]byte, 30)
+	binary.LittleEndian.PutUint16(body[0:], 36)
 	binary.LittleEndian.PutUint16(body[2:], 1)
-	binary.LittleEndian.PutUint16(body[4:], 0)
-	binary.LittleEndian.PutUint32(body[6:], 0)
-	copy(body[10:26], guid[:])
-	binary.LittleEndian.PutUint32(body[26:], 0)
-	binary.LittleEndian.PutUint16(body[30:], 0)
-	binary.LittleEndian.PutUint16(body[32:], 0)
-	binary.LittleEndian.PutUint16(body[34:], Dialect202)
+	binary.LittleEndian.PutUint16(body[4:], SecurityModeSigningEnabled)
+	binary.LittleEndian.PutUint32(body[8:], 0)
+	copy(body[12:28], guid[:])
+	binary.LittleEndian.PutUint16(body[28:], Dialect202)
 	frame := append(BuildHeader(CommandNegotiate, 0, 0, 0), body...)
-	binary.LittleEndian.PutUint16(frame[14:], 0)
+	binary.LittleEndian.PutUint16(frame[14:], 1)
 	return frame
 }
 

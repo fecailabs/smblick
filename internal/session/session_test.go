@@ -84,8 +84,8 @@ func TestNegotiateWireRequest(t *testing.T) {
 	if binary.LittleEndian.Uint16(neg[smb2.HeaderLen:]) != 36 {
 		t.Fatalf("negotiate structure size = %d, want 36", binary.LittleEndian.Uint16(neg[smb2.HeaderLen:]))
 	}
-	if binary.LittleEndian.Uint16(neg[smb2.HeaderLen+34:]) != smb2.Dialect202 {
-		t.Fatalf("dialect = %#x, want 0x0202", binary.LittleEndian.Uint16(neg[smb2.HeaderLen+34:]))
+	if binary.LittleEndian.Uint16(neg[smb2.HeaderLen+28:]) != smb2.Dialect202 {
+		t.Fatalf("dialect = %#x, want 0x0202", binary.LittleEndian.Uint16(neg[smb2.HeaderLen+28:]))
 	}
 }
 

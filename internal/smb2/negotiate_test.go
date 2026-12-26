@@ -6,13 +6,13 @@ import (
 )
 
 func TestNegotiateRequestExactBytes(t *testing.T) {
-	want := "fe534d42400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000240001000000000000000000000000000000000000000000000000000000000000000202"
+	want := "fe534d42400000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000240001000100000000000000000000000000000000000000000000000202"
 	got := hex.EncodeToString(NegotiateRequest([16]byte{}))
 	if got != want {
 		t.Fatalf("NegotiateRequest = %s, want %s", got, want)
 	}
-	if len(NegotiateRequest([16]byte{})) != 100 {
-		t.Fatalf("NegotiateRequest length = %d, want 100", len(NegotiateRequest([16]byte{})))
+	if len(NegotiateRequest([16]byte{})) != 94 {
+		t.Fatalf("NegotiateRequest length = %d, want 94", len(NegotiateRequest([16]byte{})))
 	}
 }
 
@@ -22,8 +22,8 @@ func TestNegotiateRequestGuid(t *testing.T) {
 		guid[i] = byte(i)
 	}
 	frame := NegotiateRequest(guid)
-	if hex.EncodeToString(frame[74:90]) != "000102030405060708090a0b0c0d0e0f" {
-		t.Fatalf("guid placement wrong: %s", hex.EncodeToString(frame[74:90]))
+	if hex.EncodeToString(frame[76:92]) != "000102030405060708090a0b0c0d0e0f" {
+		t.Fatalf("guid placement wrong: %s", hex.EncodeToString(frame[76:92]))
 	}
 }
 
